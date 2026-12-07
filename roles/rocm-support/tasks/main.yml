@@ -1,0 +1,28 @@
+---
+#
+# Copyright (c) 2017 Jacques-Philippe JUBENOT
+# license: Licensed under CC-BY-NC-SA 3.0. All rights reserved.
+#
+#
+# Role ROCm Support
+#
+# Clean DNF
+- name: Clean DNF before Install list
+  ansible.builtin.shell: 
+    cmd: dnf clean all
+  args:
+    executable: /bin/bash
+  environment:
+    PATH: "{{ ansible_env.PATH }}:/usr/bin:/usr/sbin:/bin:/sbin"
+  tags:
+    - minimum
+    - instrocm
+
+# Install ROCm Support
+- name: Install ROCm Support
+  ansible.builtin.dnf:
+    name:
+      - rocm-hip
+      - rocm-hip-devel
+      - rocm-comgr
+      - rocm-runtime
