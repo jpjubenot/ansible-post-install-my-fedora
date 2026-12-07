@@ -18,6 +18,7 @@
     - handbrake
     - makemkv
     - podman
+    - rocm-suuport
     # - libdvdcss
     # - remove-softwares
     # - rescue-boot
