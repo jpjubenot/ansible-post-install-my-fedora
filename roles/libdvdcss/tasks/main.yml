@@ -34,7 +34,7 @@
        - rpmfusion-free-release-tainted
     state: present
     #disable_gpg_check: true
-  when: freetaintedrepo.stat.exists == False
+  when: not freetaintedrepo.stat.exists
   tags:
     - libdvdcss
 
@@ -45,7 +45,7 @@
        - rpmfusion-nonfree-release-tainted
     state: present
     #disable_gpg_check: true
-  when: nonfreetaintedrepo.stat.exists == False
+  when: not  nonfreetaintedrepo.stat.exists
   tags:
     - libdvdcss
 

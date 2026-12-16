@@ -34,7 +34,7 @@
     gpgkey: https://packages.microsoft.com/keys/microsoft.asc
     enabled: true
     gpgcheck: true
-  when: vscoderepo.stat.exists == False
+  when: not vscoderepo.stat.exists
   tags:
     - repovscode
     - vscode

@@ -34,7 +34,7 @@
      path: "/tmp/MakeMKV"
      state: directory
      mode: '0775'
-  when: makemkvexist.stat.exists == False
+  when: not makemkvexist.stat.exists
   tags:
     - mkmkv
     - mixhbmk
@@ -47,20 +47,34 @@
      url: http://www.makemkv.com/download/makemkv-oss-{{ MakeMKV_Ver }}.tar.gz 
      dest: "/tmp/MakeMKV"
      mode: '0644'
-  when: makemkvexist.stat.exists == False
+  when: not makemkvexist.stat.exists
   tags:
     - mkmkv
     - mixhbmk
     - onlymkmkv
 
 # Download lastest version on www.makemkv.com
-- name: Downloading MakeMKV BIN
+- name: Downloading MakeMKV BIN version lower than 2.0.0
   get_url:
-     #url: http://www.makemkv.com/download/old/makemkv-bin-{{ MakeMKV_Ver }}.tar.gz # For Old Versions
+     url: http://www.makemkv.com/download/old/makemkv-bin-{{ MakeMKV_Ver }}.tar.gz # For Old Versions
+     dest: "/tmp/MakeMKV"
+     mode: '0644'
+  when: 
+    - not makemkvexist.stat.exists
+    - MakeMKV_Ver is version('2.0.0', '<')
+  tags:
+    - mkmkv
+    - mixhbmk
+    - onlymkmkv
+
+- name: Downloading MakeMKV BIN version higer than 2.0.0
+  get_url:
      url: http://www.makemkv.com/download/makemkv-bin-{{ MakeMKV_Ver }}.tar.gz
      dest: "/tmp/MakeMKV"
      mode: '0644'
-  when: makemkvexist.stat.exists == False
+  when: 
+    - not makemkvexist.stat.exists
+    - MakeMKV_Ver is version('2.0.0', '>=')
   tags:
     - mkmkv
     - mixhbmk
@@ -71,7 +85,7 @@
   ansible.builtin.unarchive:
      src: "/tmp/MakeMKV/makemkv-bin-{{ MakeMKV_Ver }}.tar.gz"
      dest: "/tmp/MakeMKV"
-  when: makemkvexist.stat.exists == False
+  when: not makemkvexist.stat.exists
   tags:
     - mkmkv
     - mixhbmk
@@ -82,7 +96,7 @@
   ansible.builtin.unarchive:
      src: "/tmp/MakeMKV/makemkv-oss-{{ MakeMKV_Ver }}.tar.gz"
      dest: "/tmp/MakeMKV"
-  when: makemkvexist.stat.exists == False
+  when: not makemkvexist.stat.exists
   tags:
     - mkmkv
     - mixhbmk
@@ -96,7 +110,7 @@
     dest: "/tmp/MakeMKV/makemkv-oss-{{ MakeMKV_Ver }}/ffmpeg9.patch"
     mode: '0644'
   when: 
-    - makemkvexist.stat.exists == False
+    - not makemkvexist.stat.exists
     - ansible_distribution_major_version | int >= 45
   tags:
     - mkmkv
@@ -110,7 +124,7 @@
     strip: 1
     remote_src: true
   when: 
-    - makemkvexist.stat.exists == False
+    - not makemkvexist.stat.exists
     - ansible_distribution_major_version | int >= 45
   tags:
     - mkmkv
@@ -125,7 +139,7 @@
     executable: /bin/bash
   environment:
     PATH: "{{ ansible_env.PATH }}:/usr/bin:/usr/sbin:/bin:/sbin"
-  when: makemkvexist.stat.exists == False
+  when: not makemkvexist.stat.exists
   tags:
     - mkmkv
     - mixhbmk
@@ -140,7 +154,7 @@
      replace: 'av_calloc'
      backup: true
   when:
-    - makemkvexist.stat.exists == False
+    - not makemkvexist.stat.exists
     - ansible_distribution_major_version | int < 45
   tags:
     - mkmkv
@@ -154,7 +168,7 @@
     executable: /bin/bash
   environment:
     PATH: "{{ ansible_env.PATH }}:/usr/bin:/usr/sbin:/bin:/sbin"
-  when: makemkvexist.stat.exists == False
+  when: not makemkvexist.stat.exists
   tags:
     - mkmkv
     - mixhbmk
@@ -164,7 +178,7 @@
   community.general.make:
      chdir: "/tmp/MakeMKV/makemkv-oss-{{ MakeMKV_Ver }}"
      target: install
-  when: makemkvexist.stat.exists == False
+  when: not makemkvexist.stat.exists
   tags:
     - mkmkv
     - mixhbmk
@@ -176,7 +190,7 @@
      path: "/tmp/MakeMKV/makemkv-bin-{{ MakeMKV_Ver }}/tmp"
      state: directory
      mode: '0775'
-  when: makemkvexist.stat.exists == False
+  when: not makemkvexist.stat.exists
   tags:
     - mkmkv
     - mixhbmk
@@ -187,7 +201,7 @@
      path: "/tmp/MakeMKV/makemkv-bin-{{ MakeMKV_Ver }}/tmp/eula_accepted"
      state: touch
      mode: '0775'
-  when: makemkvexist.stat.exists == False
+  when: not makemkvexist.stat.exists
   tags:
     - mkmkv
     - mixhbmk
@@ -200,7 +214,7 @@
     executable: /bin/bash
   environment:
     PATH: "{{ ansible_env.PATH }}:/usr/bin:/usr/sbin:/bin:/sbin"
-  when: makemkvexist.stat.exists == False
+  when: not makemkvexist.stat.exists
   tags:
     - mkmkv
     - mixhbmk
@@ -210,7 +224,7 @@
   community.general.make:
      chdir: "/tmp/MakeMKV/makemkv-bin-{{ MakeMKV_Ver }}"
      target: install
-  when: makemkvexist.stat.exists == False
+  when: not makemkvexist.stat.exists
   tags:
     - mkmkv
     - mixhbmk
@@ -221,7 +235,7 @@
   ansible.builtin.file:
      path: "/tmp/MakeMKV"
      state: absent
-  when: makemkvexist.stat.exists == False
+  when: not makemkvexist.stat.exists
   tags:
     - mkmkv
     - mixhbmk

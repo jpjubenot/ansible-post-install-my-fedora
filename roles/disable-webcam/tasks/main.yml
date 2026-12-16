@@ -22,7 +22,7 @@
     mode: '0644'
     owner: root
     group: root
-  when: blacklistfile.stat.exists == False
+  when: not blacklistfile.stat.exists
   tags:
     - blacklistf
     - disablewebcam

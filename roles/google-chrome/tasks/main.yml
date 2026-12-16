@@ -34,7 +34,7 @@
     enabled: true
     gpgcheck: true
     gpgkey: https://dl.google.com/linux/linux_signing_key.pub
-  when: googlechromerepo.stat.exists == False
+  when: not googlechromerepo.stat.exists
   tags:
     - repochrome
     - chrome

@@ -34,7 +34,7 @@
     value: '28633'
     sysctl_file: /etc/sysctl.d/userns.conf
     reload: yes
-  when: usernsfile.stat.exists == False
+  when: not usernsfile.stat.exists
   tags:
     - podman
 
@@ -53,7 +53,7 @@
     mode: '0755'
     owner: root
     group: root
-  when: resourcedir.stat.exists == False
+  when: not resourcedir.stat.exists
   tags:
     - podman
 
@@ -64,7 +64,7 @@
     mode: '0644'
     owner: root
     group: root
-  when: resourcedir.stat.exists == False
+  when: not resourcedir.stat.exists
   tags:
     - podman
 
@@ -75,7 +75,7 @@
   with_items:
     - "[Service]"
     - 'Delegate=cpu cpuset io memory pids'
-  when: resourcedir.stat.exists == False
+  when: not resourcedir.stat.exists
   tags:
     - podman
 
@@ -95,7 +95,7 @@
     mode: '0644'
     owner: root
     group: root
-  when: subuidfile.stat.exists == False
+  when: not subuidfile.stat.exists
   tags:
     - podman
 
@@ -109,7 +109,7 @@
     - '#username:270000:65536'
     - '#username:340000:65536'
     - '#username:410000:65536'
-  when: subuidfile.stat.exists == False
+  when: not subuidfile.stat.exists
   tags:
     - podman
 
@@ -128,7 +128,7 @@
     mode: '0644'
     owner: root
     group: root
-  when: subgidfile.stat.exists == False
+  when: not subgidfile.stat.exists
   tags:
     - podman
 
@@ -142,6 +142,6 @@
     - '#username:270000:65536'
     - '#username:340000:65536'
     - '#username:410000:65536'
-  when: subgidfile.stat.exists == False
+  when: not subgidfile.stat.exists
   tags:
     - podman

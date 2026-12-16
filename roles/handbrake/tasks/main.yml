@@ -34,7 +34,7 @@
     path: "/tmp/Handbrake-Build"
     state: directory
     mode: '0775'
-  when: handbrakeexist.stat.exists == False
+  when: not handbrakeexist.stat.exists
   tags:
     - mixhbmk
     - handbk
@@ -48,7 +48,7 @@
     executable: /bin/bash
   environment:
     PATH: "{{ ansible_env.PATH }}:/usr/bin:/usr/sbin:/bin:/sbin"
-  when: handbrakeexist.stat.exists == False
+  when: not handbrakeexist.stat.exists
   tags:
     - mixhbmk
     - handbk
@@ -62,7 +62,7 @@
     executable: /bin/bash
   environment:
     PATH: "{{ ansible_env.PATH }}:/usr/bin:/usr/sbin:/bin:/sbin"
-  when: handbrakeexist.stat.exists == False
+  when: not handbrakeexist.stat.exists
   tags:
     - mixhbmk
     - handbk
@@ -72,7 +72,7 @@
   community.general.make:
     chdir: "/tmp/Handbrake-Build/HandBrake/build"
     target: install
-  when: handbrakeexist.stat.exists == False
+  when: not handbrakeexist.stat.exists
   tags:
     - mixhbmk
     - handbk
@@ -83,7 +83,7 @@
   ansible.builtin.file:
     path: "/tmp/Handbrake-Build"
     state: absent
-  when: handbrakeexist.stat.exists == False
+  when: not handbrakeexist.stat.exists
   tags:
     - mixhbmk
     - handbk

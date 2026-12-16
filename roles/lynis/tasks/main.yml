@@ -34,7 +34,7 @@
     gpgkey: https://packages.cisofy.com/keys/cisofy-software-rpms-public.key
     enabled: true
     gpgcheck: true
-  when: lynisrepo.stat.exists == False
+  when: not lynisrepo.stat.exists
   tags:
     - repolynis
     - lynis

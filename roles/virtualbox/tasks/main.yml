@@ -26,7 +26,7 @@
     gpgcheck: true
     repo_gpgcheck: true
     gpgkey: https://www.virtualbox.org/download/oracle_vbox_2016.asc
-  when: repooraclevbox.stat.exists == False
+  when: not repooraclevbox.stat.exists
   tags:
     - repooraclevbox
     - virtualbox
