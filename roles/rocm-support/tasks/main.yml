@@ -14,7 +14,7 @@
       - rocm-hip-devel
       - rocm-comgr
       - rocm-runtime
-  state: present
+    state: present
   tags:
     - minimum
     - instrocm
