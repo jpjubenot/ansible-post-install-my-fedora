@@ -6,26 +6,6 @@
 #
 # Role VSCode
 #
-# Clean DNF
-- name: Clean DNF before install VSCode
-  ansible.builtin.shell: 
-    cmd: dnf clean all
-  args:
-    executable: /bin/bash
-  environment:
-    PATH: "{{ ansible_env.PATH }}:/usr/bin:/usr/sbin:/bin:/sbin"
-  tags:
-    - vscode
-
-# Add Repository VScode
-- name: Verify if VScode Repository exist
-  ansible.builtin.stat:
-    path: /etc/yum.repos.d/vscode.repo
-  register: vscoderepo
-  tags:
-    - repovscode
-    - vscode
-
 - name: VScode enable Repository
   ansible.builtin.yum_repository:
     name: vscode
@@ -34,7 +14,6 @@
     gpgkey: https://packages.microsoft.com/keys/microsoft.asc
     enabled: true
     gpgcheck: true
-  when: not vscoderepo.stat.exists
   tags:
     - repovscode
     - vscode

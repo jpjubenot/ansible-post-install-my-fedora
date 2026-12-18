@@ -6,18 +6,6 @@
 #
 # Role ROCm Support
 #
-# Clean DNF
-- name: Clean DNF before Install list
-  ansible.builtin.shell: 
-    cmd: dnf clean all
-  args:
-    executable: /bin/bash
-  environment:
-    PATH: "{{ ansible_env.PATH }}:/usr/bin:/usr/sbin:/bin:/sbin"
-  tags:
-    - minimum
-    - instrocm
-
 # Install ROCm Support
 - name: Install ROCm Support
   ansible.builtin.dnf:
@@ -26,3 +14,7 @@
       - rocm-hip-devel
       - rocm-comgr
       - rocm-runtime
+  state: present
+  tags:
+    - minimum
+    - instrocm

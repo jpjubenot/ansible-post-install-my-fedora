@@ -6,17 +6,6 @@
 #
 # Role Google-Chrome
 #
-# Clean DNF
-- name: Clean DNF before install Google-Chrome
-  ansible.builtin.shell: 
-    cmd: dnf clean all
-  args:
-    executable: /bin/bash
-  environment:
-    PATH: "{{ ansible_env.PATH }}:/usr/bin:/usr/sbin:/bin:/sbin"
-  tags:
-    - chrome
-
 # Add Repository Google Chrome
 - name: Verify if Google Chrome Repository exist
   ansible.builtin.stat:
